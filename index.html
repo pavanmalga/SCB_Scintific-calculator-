@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciCalc Pro — Scientific Calculator &amp; Grapher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-logo">fx</div>
+        <div>
+          <h1 class="brand-title">SciCalc Pro</h1>
+          <p class="brand-subtitle">Scientific Calculator &amp; Function Grapher</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-bar" aria-label="Calculator views">
+          <button id="tab-calc" type="button" class="tab-btn active">Calculator</button>
+          <button id="tab-graph" type="button" class="tab-btn">Graph f(x)</button>
+        </nav>
+        <button id="btn-theme" type="button" class="icon-btn" title="Toggle light or dark theme" aria-label="Toggle theme">
+          <span id="theme-icon">☀</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Calculator View -->
+    <main id="view-calc" class="calc-layout">
+      <section class="card calc-chassis">
+        <div class="status-bar">
+          <div class="badge-group">
+            <button id="btn-angle" type="button" class="mode-pill accent">DEG</button>
+            <button id="btn-format" type="button" class="mode-pill">NORM</button>
+            <span id="badge-mem" class="mode-pill mem hidden">M: 0</span>
+          </div>
+          <button id="btn-copy" type="button" class="mode-pill">Copy</button>
+        </div>
+
+        <div class="display-screen">
+          <div class="display-meta">
+            <span id="display-prev" class="truncate"></span>
+            <span id="display-ans-hint">Ans = 0</span>
+          </div>
+          <div id="display-expr" class="display-expr" aria-label="Expression">0</div>
+          <div id="display-result" class="display-result" aria-live="polite">0</div>
+        </div>
+
+        <div class="grid-5 mem-row">
+          <button type="button" data-mem="MC" class="calc-key mem-key">MC</button>
+          <button type="button" data-mem="MR" class="calc-key mem-key">MR</button>
+          <button type="button" data-mem="M+" class="calc-key mem-key">M+</button>
+          <button type="button" data-mem="M-" class="calc-key mem-key">M−</button>
+          <button type="button" data-mem="MS" class="calc-key mem-key">MS</button>
+        </div>
+
+        <div class="grid-5 sci-grid">
+          <button id="btn-2nd" type="button" class="calc-key fn-key toggle-2nd">2nd</button>
+          <button id="btn-hyp" type="button" class="calc-key fn-key">HYP</button>
+          <button type="button" data-fn-slot="sin" class="calc-key fn-key">sin</button>
+          <button type="button" data-fn-slot="cos" class="calc-key fn-key">cos</button>
+          <button type="button" data-fn-slot="tan" class="calc-key fn-key">tan</button>
+
+          <button type="button" data-fn-slot="pow2" class="calc-key fn-key">x²</button>
+          <button type="button" data-fn-slot="sqrt" class="calc-key fn-key">√x</button>
+          <button type="button" data-fn-slot="pow" class="calc-key fn-key">xʸ</button>
+          <button type="button" data-fn-slot="log" class="calc-key fn-key">log</button>
+          <button type="button" data-fn-slot="ln" class="calc-key fn-key">ln</button>
+
+          <button type="button" data-insert="(" class="calc-key fn-key">(</button>
+          <button type="button" data-insert=")" class="calc-key fn-key">)</button>
+          <button type="button" data-insert="!" class="calc-key fn-key">n!</button>
+          <button type="button" data-insert="1/(" class="calc-key fn-key">1/x</button>
+          <button type="button" data-insert="abs(" class="calc-key fn-key">|x|</button>
+
+          <button type="button" data-insert="π" class="calc-key fn-key">π</button>
+          <button type="button" data-insert="e" class="calc-key fn-key">e</button>
+          <button type="button" data-insert=" mod " class="calc-key fn-key">mod</button>
+          <button type="button" data-insert="E" class="calc-key fn-key">EXP</button>
+          <button type="button" data-insert="Ans" class="calc-key fn-key accent-text">Ans</button>
+        </div>
+
+        <div class="grid-4 num-grid">
+          <button type="button" data-action="clear" class="calc-key num-key clear-key">AC</button>
+          <button type="button" data-action="backspace" class="calc-key num-key util-key" aria-label="Backspace">⌫</button>
+          <button type="button" data-insert="%" class="calc-key num-key util-key">%</button>
+          <button type="button" data-insert="÷" class="calc-key num-key op-key">÷</button>
+
+          <button type="button" data-insert="7" class="calc-key num-key">7</button>
+          <button type="button" data-insert="8" class="calc-key num-key">8</button>
+          <button type="button" data-insert="9" class="calc-key num-key">9</button>
+          <button type="button" data-insert="×" class="calc-key num-key op-key">×</button>
+
+          <button type="button" data-insert="4" class="calc-key num-key">4</button>
+          <button type="button" data-insert="5" class="calc-key num-key">5</button>
+          <button type="button" data-insert="6" class="calc-key num-key">6</button>
+          <button type="button" data-insert="−" class="calc-key num-key op-key">−</button>
+
+          <button type="button" data-insert="1" class="calc-key num-key">1</button>
+          <button type="button" data-insert="2" class="calc-key num-key">2</button>
+          <button type="button" data-insert="3" class="calc-key num-key">3</button>
+          <button type="button" data-insert="+" class="calc-key num-key op-key">+</button>
+
+          <button type="button" data-action="negate" class="calc-key num-key">±</button>
+          <button type="button" data-insert="0" class="calc-key num-key">0</button>
+          <button type="button" data-insert="." class="calc-key num-key">.</button>
+          <button type="button" data-action="equals" class="calc-key num-key equals-key">=</button>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="card history-card">
+          <div class="card-header">
+            <h2>History</h2>
+            <button id="btn-clear-history" type="button" class="link-btn">Clear</button>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="empty-state">Calculations appear here. Click any entry to reuse it.</div>
+          </div>
+        </div>
+
+        <div class="card examples-card">
+          <h2 class="section-label">Quick Examples</h2>
+          <div class="chip-group">
+            <button type="button" data-example="sin(30) + cos(60)" class="chip">sin(30)+cos(60)</button>
+            <button type="button" data-example="2π × 5²" class="chip">2π × 5²</button>
+            <button type="button" data-example="log(1000) + ln(e^4)" class="chip">log(1000)+ln(e^4)</button>
+            <button type="button" data-example="6! ÷ (3! × 3!)" class="chip">6! ÷ (3!×3!)</button>
+          </div>
+          <p class="hint-text">
+            Keyboard: <code>0–9</code>, <code>+ − * / ^ ( )</code>, <code>Enter</code> to evaluate, <code>Esc</code> to clear, <code>p</code> for π.
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Function Grapher View -->
+    <section id="view-graph" class="card graph-section hidden">
+      <div class="graph-layout">
+        <div class="graph-controls">
+          <div>
+            <h2>Plot Functions of x</h2>
+            <p class="hint-text">Uses current <strong id="graph-angle-label">DEG</strong> angle mode. Hover over the graph to inspect coordinates.</p>
+          </div>
+
+          <div class="field">
+            <label for="fn-input-1"><span class="dot sky"></span> f₁(x)</label>
+            <input id="fn-input-1" type="text" value="sin(x)" placeholder="e.g. sin(x)" />
+          </div>
+
+          <div class="field">
+            <label for="fn-input-2"><span class="dot emerald"></span> f₂(x)</label>
+            <input id="fn-input-2" type="text" value="0.2*x^2 - 2" placeholder="Optional second curve" />
+          </div>
+
+          <div class="range-grid">
+            <div class="field">
+              <label for="graph-xmin">x min</label>
+              <input id="graph-xmin" type="number" step="1" value="-10" />
+            </div>
+            <div class="field">
+              <label for="graph-xmax">x max</label>
+              <input id="graph-xmax" type="number" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-plot" type="button" class="primary-btn">Plot Graph</button>
+            <button id="btn-zoom-in" type="button" class="secondary-btn" title="Zoom in">+</button>
+            <button id="btn-zoom-out" type="button" class="secondary-btn" title="Zoom out">−</button>
+            <button id="btn-reset-graph" type="button" class="secondary-btn">Reset</button>
+          </div>
+
+          <div>
+            <p class="section-label">Presets</p>
+            <div class="chip-group">
+              <button type="button" data-preset="trig" class="chip">Trig Waves</button>
+              <button type="button" data-preset="poly" class="chip">Cubic &amp; Line</button>
+              <button type="button" data-preset="exp" class="chip">Decay &amp; Log</button>
+            </div>
+          </div>
+
+          <div id="graph-error" class="error-banner hidden"></div>
+        </div>
+
+        <div class="graph-canvas-wrap">
+          <canvas id="graph-canvas"></canvas>
+          <div id="graph-readout" class="graph-readout">x: 0.00 | y: 0.00</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
